@@ -1,0 +1,58 @@
+# NTE Tokky-NTE Patches
+
+[中文说明](README.zh-CN.md)
+
+Runtime patches for **Tokky-NTE v0.4.91** on specific Neverness To Everness game builds.
+
+This repository contains **only patches**. It does not contain Tokky-NTE.dll, launcher.exe, game files, analysis notes, or manuals.
+
+## Patches
+
+| Folder | Client / build | Target DLL | Status |
+|---|---|---|---|
+| `CN_1.5.8` | CN 1.5.8 | Tokky-NTE v0.4.91 | Working |
+
+## What you must provide
+
+- Your own legally installed Neverness To Everness client for the patch folder.
+  The patch does not need the game files, but the game must be running.
+- `Tokky-NTE.dll` **v0.4.91**:
+  - size: `14,045,696` bytes
+  - SHA-256: `01154B3E31E2BA5798725396E648B66AF7EFBE8C3B9D11E607738097D2EE0E15`
+- `launcher.exe` / injector from your own copy.
+- Windows x64 and Python 3.8+.
+- Administrator PowerShell (the patch writes to the game process memory).
+
+The patch script does **not** modify `Tokky-NTE.dll` on disk. It waits for the DLL to finish initialization (`stage=1`), patches the manually-mapped image in the running `HTGame.exe`, and verifies the player chain.
+
+## Usage
+
+1. Run `launcher.exe` (the injector).
+2. Before clicking Start Game in the official launcher, open an Administrator PowerShell in the patch folder and run:
+
+   ```powershell
+   .\apply.ps1 -Tokky "C:\path\to\Tokky-NTE.dll"
+   ```
+
+   `apply.ps1` and `patch.py` must stay in the same folder.
+
+   The script waits for `HTGame.exe`, waits for Tokky `stage=1`, applies the patch,
+   and then waits for `world/level/pc/pawn` to become nonzero.
+
+3. Click Start Game in the official launcher and start the game as usual.
+4. Enter the world and wait for `OK: player chain is live`.
+5. After a few seconds, press **Insert** to open the menu.
+
+Optional game build check:
+
+```powershell
+.\apply.ps1 -Tokky "C:\path\to\Tokky-NTE.dll" -GameExe "C:\path\to\HTGame.exe"
+```
+
+## Notes
+
+- The fixed order is: `launcher.exe` -> `apply.ps1` -> Start Game. The script waits for
+  `HTGame.exe`, so you do not need to time it around a loading screen.
+- Do not run it on an already-patched process; it will report unexpected site counts and stop.
+- If the game updates, do not reuse this folder. Add a new patch folder for the new game build.
+- If the patch reports unexpected counts, the game or Tokky version does not match this folder.
