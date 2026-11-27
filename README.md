@@ -10,7 +10,22 @@ This repository contains **only patches**. It does not contain Tokky-NTE.dll, la
 
 | Folder | Client / build | Target DLL | Status |
 |---|---|---|---|
-| `CN_1.5.8` | CN 1.5.8 | Tokky-NTE v0.4.91 | Working |
+| `CN_1.5.8-CN_1.5.13` | CN 1.5.8 / CN 1.5.13 | Tokky-NTE v0.4.91 | Working |
+
+The 1.5.13 game build kept all four runtime RVAs unchanged, so one folder now
+covers both builds. The folder was renamed from `CN_1.5.8`; existing 1.5.8 users
+can keep using the same `apply.ps1` / `patch.py`.
+
+Verified builds:
+
+| Client / build | `HTGame.exe` size | `HTGame.exe` SHA-256 |
+|---|---:|---|
+| CN 1.5.8 | 282,326,624 | `1DB8EAA498979350127FB051D7DB7F8C1D379A207474FD648E610A3F7BA156BF` |
+| CN 1.5.13 | 282,326,624 | `C3D9EECFB1854CB22E83C05AC592786123A06A573E3B73EEA6F3A4DBC7BD0FF3` |
+
+1.5.13 was verified live on 2026-11-27: patch-site counts 15 / 2 / 1 / 1,
+`stage=9 processevent_hook_installed`, and a live `world/level/pc/pawn` chain.
+`patch.py -GameExe` accepts either build fingerprint above.
 
 ## What you must provide
 

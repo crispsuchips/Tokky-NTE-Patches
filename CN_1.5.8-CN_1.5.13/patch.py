@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# CN_1.5.8 runtime patch for Tokky-NTE v0.4.91.
+# CN 1.5.8 / CN 1.5.13 runtime patch for Tokky-NTE v0.4.91.
 # This script patches the manually-mapped Tokky image in HTGame.exe.
 import argparse
 import ctypes
@@ -13,7 +13,11 @@ import time
 
 EXPECTED_TOKKY_SHA256 = "01154B3E31E2BA5798725396E648B66AF7EFBE8C3B9D11E607738097D2EE0E15"
 EXPECTED_TOKKY_SIZE = 14045696
-EXPECTED_GAME_SHA256 = "1DB8EAA498979350127FB051D7DB7F8C1D379A207474FD648E610A3F7BA156BF"
+EXPECTED_GAME_SIZE = 282326624
+EXPECTED_GAME_SHA256 = {
+    "1DB8EAA498979350127FB051D7DB7F8C1D379A207474FD648E610A3F7BA156BF": "CN 1.5.8",
+    "C3D9EECFB1854CB22E83C05AC592786123A06A573E3B73EEA6F3A4DBC7BD0FF3": "CN 1.5.13",
+}
 
 TEXT_RVA = 0x1000
 TEXT_SIZE = 0x2F034
@@ -203,7 +207,8 @@ def wait_context(h, base, timeout):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="CN_1.5.8 runtime patch for Tokky-NTE v0.4.91")
+    ap = argparse.ArgumentParser(
+        description="CN 1.5.8 / CN 1.5.13 runtime patch for Tokky-NTE v0.4.91")
     ap.add_argument("--tokky", required=True, help="path to Tokky-NTE.dll v0.4.91")
     ap.add_argument("--pid", type=int, default=0)
     ap.add_argument("--game-exe", default="", help="optional HTGame.exe path for version check")
@@ -231,12 +236,19 @@ def main():
         if not os.path.isfile(args.game_exe):
             print("Game exe not found:", args.game_exe)
             return 2
+        if os.path.getsize(args.game_exe) != EXPECTED_GAME_SIZE:
+            print("Game exe size mismatch for CN 1.5.8 / CN 1.5.13.")
+            print("expected:", EXPECTED_GAME_SIZE, "got:", os.path.getsize(args.game_exe))
+            return 2
         got_game = sha256_file(args.game_exe)
-        if got_game != EXPECTED_GAME_SHA256:
-            print("Game exe SHA-256 mismatch for CN_1.5.8.")
-            print("expected:", EXPECTED_GAME_SHA256)
+        if got_game not in EXPECTED_GAME_SHA256:
+            print("Game exe SHA-256 mismatch for CN 1.5.8 / CN 1.5.13.")
+            print("supported builds:")
+            for digest, label in EXPECTED_GAME_SHA256.items():
+                print(" ", label, digest)
             print("got     :", got_game)
             return 2
+        print("Game build:", EXPECTED_GAME_SHA256[got_game])
 
     pid = args.pid
     if not pid:
