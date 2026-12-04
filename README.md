@@ -31,7 +31,7 @@ Verified builds:
 
 1.5.13 was verified live on 2026-11-27: patch-site counts 15 / 2 / 1 / 1,
 `stage=9 processevent_hook_installed`, and a live `world/level/pc/pawn` chain.
-`patch.py -GameExe` accepts either build fingerprint above.
+The `CN_1.5.8-CN_1.5.13` patch accepts either of the first two fingerprints above.
 
 1.5.14 was verified live on 2026-12-04: patch-site counts 15 / 2 / 1 / 1,
 `stage=9 processevent_hook_installed`, and a live `world/level/pc/pawn` chain.

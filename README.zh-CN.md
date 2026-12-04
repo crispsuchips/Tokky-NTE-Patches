@@ -30,7 +30,7 @@
 
 1.5.13 已于 2026-11-27 实测：补丁点数量 15 / 2 / 1 / 1，
 `stage=9 processevent_hook_installed`，且 `world/level/pc/pawn` 玩家链实时非零。
-`patch.py -GameExe` 接受上述任一构建指纹。
+`CN_1.5.8-CN_1.5.13` 补丁接受上表前两个指纹。
 
 1.5.14 已于 2026-12-04 实测：补丁点数量 15 / 2 / 1 / 1，
 `stage=9 processevent_hook_installed`，且 `world/level/pc/pawn` 玩家链实时非零。
