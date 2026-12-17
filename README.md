@@ -12,6 +12,7 @@ This repository contains **only patches**. It does not contain Tokky-NTE.dll, la
 |---|---|---|---|
 | `CN_1.5.8-CN_1.5.13` | CN 1.5.8 / CN 1.5.13 | Tokky-NTE v0.4.91 | Working |
 | `CN_1.5.14` | CN 1.5.14 | Tokky-NTE v0.4.91 | Working |
+| `CN_1.6.6` | CN 1.6.6 | Tokky-NTE v0.4.91 | Working |
 
 The 1.5.13 game build kept all four runtime RVAs unchanged, so one folder now
 covers both builds. The folder was renamed from `CN_1.5.8`; existing 1.5.8 users
@@ -21,6 +22,9 @@ The 1.5.14 game build moved `GObjects` and `GWorld` again (`ProcessEvent` and
 `FName::ToString` are unchanged), so it has a separate folder. Do not use the
 1.5.8-1.5.13 folder on 1.5.14.
 
+The 1.6.6 game build moved all four runtime RVAs again, so it has its own
+folder. Do not use older folders on 1.6.6.
+
 Verified builds:
 
 | Client / build | `HTGame.exe` size | `HTGame.exe` SHA-256 |
@@ -28,6 +32,7 @@ Verified builds:
 | CN 1.5.8 | 282,326,624 | `1DB8EAA498979350127FB051D7DB7F8C1D379A207474FD648E610A3F7BA156BF` |
 | CN 1.5.13 | 282,326,624 | `C3D9EECFB1854CB22E83C05AC592786123A06A573E3B73EEA6F3A4DBC7BD0FF3` |
 | CN 1.5.14 | 282,329,696 | `8CC26492F4D76A8CF4761EB8B13F853582B5FEB02B86EEACA692A48C1F640657` |
+| CN 1.6.6 | 293,760,608 | `36BB523E70265B8994F6E0ED4A2AE62C21E73B8D24866AED25FCBB5409B5BEAC` |
 
 1.5.13 was verified live on 2026-11-27: patch-site counts 15 / 2 / 1 / 1,
 `stage=9 processevent_hook_installed`, and a live `world/level/pc/pawn` chain.
@@ -36,6 +41,10 @@ The `CN_1.5.8-CN_1.5.13` patch accepts either of the first two fingerprints abov
 1.5.14 was verified live on 2026-12-04: patch-site counts 15 / 2 / 1 / 1,
 `stage=9 processevent_hook_installed`, and a live `world/level/pc/pawn` chain.
 The 1.5.14 patch accepts only the 1.5.14 fingerprint above.
+
+1.6.6 was verified live on 2026-12-17: patch-site counts 15 / 2 / 1 / 1,
+`stage=9 processevent_hook_installed`, and a live `world/level/pc/pawn` chain.
+The 1.6.6 patch accepts only the 1.6.6 fingerprint above.
 
 ## What you must provide
 
