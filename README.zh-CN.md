@@ -54,6 +54,12 @@
 `stage=9 processevent_hook_installed`，且 `world/level/pc/pawn` 玩家链实时非零。
 1.6.7 补丁只接受上表中的 1.6.7 指纹。
 
+1.6.7 补丁还会在玩家链建立后修复 KillAura 的 GObjects 扫描。1.6.7 的
+GameplayEffect CDO 把 `Executions` 放在 `+0x258`（首个执行类为
+`DamageExecutionCalculation`），旧的 `Damage` / `FixedDamageValue` 修饰符
+查找匹配不到任何对象，KillAura 因此一直显示 `damage_ges=0` 而不触发。
+补丁只在内存中把扫描谓词改到新布局；`--no-killaura` 可跳过该修复。
+
 ## 需要自行准备
 
 - 对应版本的 Neverness To Everness 客户端。

@@ -55,6 +55,13 @@ The 1.6.6 patch accepts only the 1.6.6 fingerprint above.
 `stage=9 processevent_hook_installed`, and a live `world/level/pc/pawn` chain.
 The 1.6.7 patch accepts only the 1.6.7 fingerprint above.
 
+The 1.6.7 patch also repairs the KillAura GObjects scan after the player chain
+goes live. In 1.6.7 the old `Damage` / `FixedDamageValue` modifier lookup finds
+nothing (GameplayEffect CDOs now carry `Executions` at `+0x258`, first
+execution `DamageExecutionCalculation`), so KillAura reports `damage_ges=0`
+and never fires. The patch redirects the scan predicate to that new layout in
+memory; `--no-killaura` skips this repair.
+
 ## What you must provide
 
 - Your own legally installed Neverness To Everness client for the patch folder.
