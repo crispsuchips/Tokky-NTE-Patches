@@ -60,6 +60,12 @@ GameplayEffect CDO 把 `Executions` 放在 `+0x258`（首个执行类为
 查找匹配不到任何对象，KillAura 因此一直显示 `damage_ges=0` 而不触发。
 补丁只在内存中把扫描谓词改到新布局；`--no-killaura` 可跳过该修复。
 
+1.6.7 补丁同时重定向 WalkSpeed 功能使用的 8 个 pawn 速度字段：游戏把这一组
+字段整体后移了 `+0x58`（`pawn+0x20D8..0x2168 / 0x21A4` →
+`pawn+0x2130..0x21C0 / 0x21FC`）。不修时 Speed Hack 只作用于
+`CharMoveComp` 的地面字段，落在旧偏移（值为 0）上的空中/跳跃速度设置乘 5.6
+仍是 0，因此跳起后加速不生效。`--no-walkspeed` 可跳过该修复。
+
 ## 需要自行准备
 
 - 对应版本的 Neverness To Everness 客户端。

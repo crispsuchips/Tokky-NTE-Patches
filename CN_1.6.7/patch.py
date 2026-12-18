@@ -42,6 +42,19 @@ KA_BACK_RVA = 0x13D08
 KA_FAIL_RVA = 0x13D9F
 KA_OBJECT_RVA = 0x40050
 
+# CN 1.6.7 WalkSpeed repair: pawn speed fields shifted +0x58 (old 0x20D8.. -> new 0x2130..).
+# (rva of imm32 displacement, expected old value, new value)
+WALKSPEED_SITES = [
+    (0xC346, 0x20D8, 0x2130),
+    (0xC415, 0x20DC, 0x2134),
+    (0xC4CD, 0x20E4, 0x213C),
+    (0xC585, 0x20EC, 0x2144),
+    (0xC63D, 0x21A4, 0x21FC),
+    (0xC6F5, 0x2160, 0x21B8),
+    (0xC7AD, 0x2164, 0x21BC),
+    (0xC865, 0x2168, 0x21C0),
+]
+
 CTX_FIELDS = [
     ("level", 0x41110),
     ("pc", 0x41118),
@@ -405,6 +418,32 @@ def repair_killaura(h, base):
     return True
 
 
+def repair_walkspeed(h, base):
+    """Retarget the WalkSpeed feature's pawn-field offsets to the 1.6.7 layout (+0x58 shift)."""
+    applied = already = 0
+    for rva, old, new in WALKSPEED_SITES:
+        cur = read(h, base + rva, 4)
+        if not cur or len(cur) < 4:
+            print("WalkSpeed repair skipped: read failed at RVA 0x%X" % rva)
+            return False
+        val = struct.unpack("<I", cur)[0]
+        if val == new:
+            already += 1
+            continue
+        if val != old:
+            print("WalkSpeed repair skipped: unexpected bytes at RVA 0x%X (%s)" % (rva, cur.hex()))
+            return False
+        if not write(h, base + rva, struct.pack("<I", new)):
+            print("WalkSpeed repair failed: write failed at RVA 0x%X" % rva)
+            return False
+        applied += 1
+    if applied:
+        print("WalkSpeed repair: retargeted %d pawn speed fields (+0x58 shift)" % applied)
+    elif already:
+        print("WalkSpeed repair: already applied.")
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser(
         description="CN 1.6.7 runtime patch for Tokky-NTE v0.4.91")
@@ -417,6 +456,8 @@ def main():
     ap.add_argument("--no-wait-world", action="store_true")
     ap.add_argument("--no-killaura", action="store_true",
                     help="skip the KillAura GObjects scan repair")
+    ap.add_argument("--no-walkspeed", action="store_true",
+                    help="skip the WalkSpeed pawn-field retarget")
     args = ap.parse_args()
 
     if not os.path.isfile(args.tokky):
@@ -505,6 +546,12 @@ def main():
         if not ok or check != (15, 2, 1, 1):
             print("Patch verification failed.")
             return 5
+
+        if not args.no_walkspeed:
+            try:
+                repair_walkspeed(h, base)
+            except Exception as exc:
+                print("WalkSpeed repair skipped:", exc)
 
         if args.no_wait_world:
             print("Patch applied. Enter the world to verify the player chain.")

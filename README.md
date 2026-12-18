@@ -62,6 +62,12 @@ execution `DamageExecutionCalculation`), so KillAura reports `damage_ges=0`
 and never fires. The patch redirects the scan predicate to that new layout in
 memory; `--no-killaura` skips this repair.
 
+The 1.6.7 patch also retargets the WalkSpeed feature's 8 pawn speed fields:
+the game moved them by `+0x58` (`pawn+0x20D8..0x2168 / 0x21A4` ->
+`pawn+0x2130..0x21C0 / 0x21FC`). Without this, Speed Hack only scaled
+`CharMoveComp` ground fields and the pawn speed settings (used while jumping /
+in the air) were written to zeroed old offsets. `--no-walkspeed` skips it.
+
 ## What you must provide
 
 - Your own legally installed Neverness To Everness client for the patch folder.
